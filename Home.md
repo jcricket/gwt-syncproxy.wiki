@@ -40,4 +40,4 @@ Are you using SyncProxy in your Project? Let us know so we can generate a list o
 
 ## Changes
 
-The latest ReleaseNOtes are available up to version 0.4. The Roadmap is a work in progress and currently targeting version 0.6. Check the CommonIssues wiki for a list of problems that may occur and how to resolve them before submitting a ticket. You may also post up to StackOverflow with the 'gwt-syncproxy' tag and we'll help you there.
+The latest [[Release Notes]] are available up to version 0.4. The [[Roadmap]] is a work in progress and currently targeting version 0.6. Check the [[Common Issues]] wiki for a list of problems that may occur and how to resolve them before submitting a ticket. You may also post up to StackOverflow with the 'gwt-syncproxy' tag and we'll help you there.
