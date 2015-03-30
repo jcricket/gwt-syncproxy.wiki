@@ -25,7 +25,7 @@ enhanced the policy finder to work with the XSI-Frame linker. Cookie issues fixe
 
 Compiled Library against GWT 2.6.1 to get Android Library compatible with GWT 2.6.1 server code
 
-  * Fixed [Issue 37](https://code.google.com/p/gwt-syncproxy/issues/detail?id=37) - GWT 2.6.1 Compatible
+  * Fixed [Issue 37](/jcricket/gwt-syncproxy/issues/37) - GWT 2.6.1 Compatible
 
 ## 0.4.2 - 2014-03-11 ##
 
