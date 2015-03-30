@@ -17,19 +17,27 @@ This project is under new management (effective Feb 2014). If you would like to 
 ## Usage Example
 
 GWT SyncProxy allows you to make both Synchronous and Asynchronous calls from a Java or Android application. While most will still prefer the Async style utilized in GWT for the majority of RPC calls, there is a specific scenario where the synchronized method comes in handy. This is for testing GWT services in unit tests. Please see [Sebastian Gurin's Blog](http://cancerberonia.blogspot.com/2012/10/testing-gwt-service-classes.html) for details and examples. Below is a quick example of what SyncProxy allows you to do from a Java or Android application (Android is slightly more complex as it needs to be run off the main thread: See Android wiki).
+```java
+SyncProxy.setBaseUrl("http://myapp.appspot.com/module");
+// Normal Async Call Handling
+GreetingServiceAsync greetingServiceAsync = SyncProxy.create(GreetingService.class);
+greetingServiceAsync.greet("Hello", new AsyncCallback<String>(){
+    void onFailure(Throwable throwable){
+        // TODO Handle exception
+    }
+    void onSuccess(String value){
+        // Handle return value
+    } 
+}
+// Synchronous calls
+GreetingService greetingService = SyncProxy.createSync(GreetingService.class);
+String value = greetingService.greet("Hello");
+```
 
-'SyncProxy.setBaseUrl("http://myapp.appspot.com/module");
-        // Normal Async Call Handling
-        GreetingServiceAsync greetingServiceAsync = SyncProxy.create(GreetingService.class);
-        greetingServiceAsync.greet("Hello", new AsyncCallback<String>(){
-                void onFailure(Throwable throwable){
-                        // TODO Handle exception
-                }
-                void onSuccess(String value){
-                        // Handle return value
-                } 
-        }
-        // Synchronous calls
-        GreetingService greetingService = SyncProxy.createSync(GreetingService.class);
-        String value = greetingService.greet("Hello");
-'
+## Developers
+
+Are you using SyncProxy in your Project? Let us know so we can generate a list of projects utilizing the SyncProxy Project. Let us know which Library (Java/Android) and a website if you have it!
+
+## Changes
+
+The latest ReleaseNOtes are available up to version 0.4. The Roadmap is a work in progress and currently targeting version 0.6. Check the CommonIssues wiki for a list of problems that may occur and how to resolve them before submitting a ticket. You may also post up to StackOverflow with the 'gwt-syncproxy' tag and we'll help you there.
