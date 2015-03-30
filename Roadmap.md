@@ -11,7 +11,7 @@ further input). Additionally, below are some of the goals for the next version.
   * Support for XSRF Servlets (RpcToken support was added in 0.5)
   * Verification and testing enhancement of the LoginUtil properties for GAE in POJ and Android Library
   * Conversion to Git Repository from current SVN
-  * Support Code Splitting of Gwt systems - Patch available in [Issue 20](https://code.google.com/p/gwt-syncproxy/issues/detail?id=20) but needs significant testing to verify
+  * Support Code Splitting of Gwt systems - Patch available in [Issue 20](/jcricket/gwt-syncproxy/issues/20) but needs significant testing to verify
   * Add CookieMode STRICT/LAX for whether or not SyncProxy will automatically populate the Cookie fields `domain` and `path` in RSSP
 
 ## 0.5 - Released Jan 2015 ##
