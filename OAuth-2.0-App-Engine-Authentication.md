@@ -32,5 +32,28 @@ authenticator = new AndroidGAECrossClientAuthenticator(getActivity(),
 });
 ```
 
-Here you'll see that we pass along a `ServiceAuthenticationListener` to react to once the authenticator is prepared to send authenticated RPCs. Next, we'll utilize TBD (make call using ServiceAsyncTask)
+Here you'll see that we pass along a `ServiceAuthenticationListener` to react to once the authenticator is prepared to send authenticated RPCs. Next, we'll utilize the library class `ServiceAsyncTask`, which makes it easier to run an RPC call in Android since network calls must be done away from the main thread. This class takes as a parameter the `AsyncCallback` that is typically supplied to the RPC call itself. The purpose behind this is that UI actions done in the callback need to be completed on the main thread. If you call the RPC `AsyncCallback` from a different thread, then you'll get an error. This class ensures that the `AsyncCallback`'s are called on the main thread. You will override the `#serviceCall` method in a specific way in order to call the RPC method with your expected parameters. It also takes care of create the service for you with standard expectations. If you need to customize it, you may need to override other methods in this class (see Javadoc API). Specifically, you'll access your service, which is created automatically within the `AsyncTask`, using the method `#getAsyncService()`. You'll call your target method with the parameters you wish, and lastly you'll provide the method with the `AsyncCallback` provided by the method `#getCallback()`. The AsyncCallback provided by `#getCallback` is a small delegator which returns the results of the RPC call (success or failure) back to your `AsyncCallback` on the main thread (from `#onPostExecute()`).
 
+```java
+ServiceAsyncTask<ServiceAsync, ReturnType> serviceTask = new ServiceAsyncTask<ServiceAsync, ReturnType>(
+	Service.class, new AsyncCallback<ReturnType>() {
+	@Override
+	public void onSuccess(ReturnType arg0) {
+		// TODO Work with the RPC result
+	}
+        @Override
+	public void onFailure(Throwable arg0) {
+	        // TODO Deal with the RPC Failure
+	}
+}, authenticator) {
+
+	@Override
+	public void serviceCall() {
+                // getAsyncService accesses the designated service created automatically within the Task
+                // getCallback provides a delegating AsyncCallback which will call your specified AsyncCallback from the main thread
+		getAsyncService().rpcTargetMethod(getCallback());
+	}
+};
+```
+
+Don't forget that this is an AsyncTask, so it must be executed `serviceTask.execute()`.
