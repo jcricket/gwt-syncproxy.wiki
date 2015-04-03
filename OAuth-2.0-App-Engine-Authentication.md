@@ -1,4 +1,6 @@
-Previewing in version 0.6 of GWT-SyncProxy is a new authentication method for accessing secured GWT RPC Endpoints hosted on App Engine. App Engine is currently supporting OAuth 1.0, but with a few modifications and some provided templates, this wiki will show you how to use OAuth 2.0 to access your secured Servlets.
+Previewing in version 0.6 of GWT-SyncProxy (GSP) is a new authentication method for accessing secured GWT RPC Endpoints hosted on App Engine. App Engine is currently supporting OAuth 1.0, but with a few modifications and some provided templates, this wiki will show you how to use OAuth 2.0 to access your secured Servlets. GPS tries to make this easier by forcing https connections for OAuth 2.0 secured servlets and by providing an enhanced RemoteServiceSerlvet object to extend from to make user data available using this authentication mechanism. 
+
+**This Wiki is a Work-In-Progress. It is subject to frequent changes and additions**
 
 # Android
 
@@ -57,3 +59,7 @@ ServiceAsyncTask<ServiceAsync, ReturnType> serviceTask = new ServiceAsyncTask<Se
 ```
 
 Don't forget that this is an AsyncTask, so it must be executed `serviceTask.execute()`.
+
+## Servlet Enhancement
+
+Since this solution sends the Cross Client Id Token through Https in a header, I have included a sample servlet (https://github.com/jcricket/gwt-syncproxy/blob/gae_auth/SPWebTest/src/com/gdevelop/gwt/syncrpc/server/auth/gae/CrossClientAuthRSS.java) enhancement that automatically completes the appropriate Id Token verification and makes available a User object on the server side (much like App Engine's `UserService`). This servlet also falls back to App Engine's UserServiceFactory system if OAuth 2.0 data is not found in the header AND appropriate cookie data for UserServiceFactory does exist. Simple extend your servlet from this object (instead of RemoteServiceServlet), the call the `#getCurrentUser()` method (instead of `UserService#getCurrentUser()`). 
