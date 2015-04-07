@@ -227,3 +227,15 @@ GWT compiled and is running `SPAWebTest`
 | ~~TypeCheckedObjectsTes~~ | ~~Android~~ |~~All throw a SerializationException on the server side: Invalid type signature for ...client.rpc.TypeUncheckedGenericClass~~|~~Resolved - Forgot the CustomFieldSerializers in the Source~~|
 | UnicodeEscapingTest#ServerToClientNonBMP | GWT|GAE | Throws a series of StringIndexOutOfBoundsException's | **Not Yet Resolved**|
 | XsrfProtectionTest | ALL | **Not Fully Implemented** | Many of the original tests were not implemented |
+
+## STunnel Configuration (ACTIVE MODIFICATIONS)
+
+As of version 0.6, testing (manually) against an HTTPS server is supported. In order to do us, we use STunnel to create the secured proxy. This section is being modified regularly as 0.6 is being worked on, so information here may change quickly and unexpectedly. 
+
+### STunnel Keystore Configuration for Java Client
+
+As a resource (http://stackoverflow.com/questions/2138940/import-pem-into-java-key-store). 
+
+### STunnel Keystore Configuration for Android Client
+
+Tutorial: http://www.blueesoteric.com/blog/2015/04/testing-android-app-engine-over-https-local-development
