@@ -1,53 +1,22 @@
-
-
 # Android Library #
 
-The SyncProxy Android library (**SPALibrary**) version of the **gwt-syncproxy** project was created to give the same gwt-syncproxy
-functionality to Android devices, with the specific case of being able to utilize Android's internal account manager system
-for communicating to Google App Engine services. This library gives you the ability to use available Google Accounts on the device
-as the account to login to your web-app with. Additionally, in the testing phase, the library give developers the ability to send
-fake accounts to the local GAE Dev server, much in the same way that the dev server creates a fake login URL. Thus far, I've used this
-successfully in development, but I don't yet have this in a production app, so please let me know if you come across any bugs or issues.
-This android interface was created from reviewing and integrating ideas found from the following sources:
-[Authenticating against App Engine from an Android App](http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app).
-
-The library currently provides support for GAE backend logins. However, if you are not using a backend (including GAE) that requires a login,
-the system performs nearly identically to the standard Java Library's functionality. However, it is still recommended to review the AsyncTask
-section on calling RPCs as any RPC call still needs to be conducted away from the main thread, see [Android#RPC\_in\_Android](Android#RPC_in_Android.md). The library requires
-API 14 as a minimum specifically for the token retrieving ability,
-[java.lang.String, android.os.Bundle, android.app.Activity, android.accounts.AccountManagerCallback<android.os.Bundle>, android.os.Handler) AccountManager#getAuthToken()](https://developer.android.com/reference/android/accounts/AccountManager.html#getAuthToken(android.accounts.Account,)
-
-~~The current BETA version of the library has one dependency that the developer must include in the libs/ path of their Android project.
-It is your server's backend `servlet-api.jar`. Essentially this is the jar that contains your javax. classes. In a regular java project,
-these classes are provided within the `gwt-user.jar`. However, since this jar is much larger than we need for Android functionality,
-in order to reduce the result library jar size (and ultimately the APK size), we need to have that jar as a separate library. This
-technique (as compared to the Alpha development version (see strikethrough below) has brought the sample project APK size down from
-approx 2.2MB to 350KB.~~
-
-~~The current development version of the library depends on gwt-servlet.jar, which is in the src/lib for the **SPALibrary** project, or can be
-retrieved from any GAE generated project. Once I get the project layout and some other bugs squared away, I'll be introducing linked sources
-directly into the SPALibrary so that the created SPALibrary.jar will not depend on the gwt-servlet.jar. Additionally, with the linked sources,
-the footprint of this system will drop dramatically. It's currently at about 2mb (when integrated with the target app), and based on prior testing,
-I expect that to drop to a range of about ~200K, maybe less. The reason for the dramatic drop is that referencing gwt-servlet pulls in a number
-of continuously referenced files within those sources, that have no actual bearing on this library. With a few modifications to a couple of the
-sources high up in the hierarchy, I can cut off the deep references that pull so many sources into the library. It will take some time to get
-a proper set of these linked sources and modifications, but should be possible now that adequate testing is place.~~
+The SyncProxy Android library (**SPALibrary**) version of the **gwt-syncproxy** project was created to give the same gwt-syncproxy functionality to Android devices, with the specific case of being able to utilize Android's internal account manager system for communicating to Google App Engine services. Additionally, another tool is provided to help manage the network calling to RPC's away from the main thread, ```ServiceAsyncTask```. This object is specifically designed to help make RPC calls and receive responses on the correct threads.
 
 ### EnumMap Not Supported on Android ###
 
-The EnumMap object is not supported on Android because the Serializer provided with GWT serializes a different version of the EnumMap class than
-is provided in the Android OS.
+The EnumMap object is not supported on Android because the Serializer provided with GWT serializes a different version of the EnumMap class than is provided in the Android OS.
+
+## Authenticator Options
+
+As of version 0.6, GSP Android library provides a new Authenticator framework to utilize when attempting to work against secured servlets. See the [[GSP Authenticator Framework]] wiki for details. In this Android wiki, there are 2 different frameworks documented. The first uses a deprecated system called Client Login to access App Engine servlets. For the time being, this is functional, but developer's should plan on moving to an OAuth 2.0 supported system as soon as possible. The [Cross Client Authenticator](#Cross-Client-Authenticator) section describes how to use that authenticator.
+
+This library gives you the ability to use available Google Accounts on the device as the account to login to your web-app with. Additionally, in the testing phase, the library give developers the ability to send fake accounts to the local GAE Dev server, much in the same way that the dev server creates a fake login URL. Thus far, I've used this successfully in development, but I don't yet have this in a production app, so please let me know if you come across any bugs or issues. This android interface was created from reviewing and integrating ideas found from the following sources: [Authenticating against App Engine from an Android App](http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app). The library currently provides support for GAE backend logins. However, if you are not using a backend (including GAE) that requires a login, the system performs nearly identically to the standard Java Library's functionality.
 
 ## Setup in Eclipse ##
 
-The No UI Utilization tag indicates that the developer will not be needing the test Account selection system provided in the library (See
-[Android#Mock\_Android\_Account](Android#Mock_Android_Account.md). If you intend to use the mock account system included in the library, you must have that compilation set
-available to eclipse as a library project (not just the `spalibrary.jar`).
+The No UI Utilization tag indicates that the developer will not be needing the test Account selection system provided in the library (See [Android#Mock\_Android\_Account](Android#Mock_Android_Account.md). If you intend to use the mock account system included in the library, you must have that compilation set available to eclipse as a library project (not just the `spalibrary.jar`). However, it is still recommended to review the AsyncTask section on calling RPCs as any RPC call still needs to be conducted away from the main thread, see [Android#RPC\_in\_Android](Android#RPC_in_Android.md). The library requires API 14 as a minimum specifically for the token retrieving ability, [java.lang.String, android.os.Bundle, android.app.Activity, android.accounts.AccountManagerCallback<android.os.Bundle>, android.os.Handler) AccountManager#getAuthToken()](https://developer.android.com/reference/android/accounts/AccountManager.html#getAuthToken(android.accounts.Account,).
 
-Since I use Eclipse as my IDE, I'll describe the easiest setup for it here, but a similar process should work for most IDE's. As an Android
-library, you must drop this library in the `libs/` path of your Android project. After that, the easiest way to reduce code duplication
-is to Source-Link your gwt services Async files and shared paths. In your Android project's build path, Source Tab, click Link-Source. Point
-the path to your GWT/GAE `project/src` path and give it a name, like _GWTServices_. Then, add the following inclusion filters:
+As an Android library, you must drop this library in the `libs/` path of your Android project. After that, the easiest way to reduce code duplication is to Source-Link your gwt services Async files and shared paths. In your Android project's build path, Source Tab, click Link-Source. Point the path to your GWT/GAE `project/src` path and give it a name, like _GWTServices_. Then, add the following inclusion filters:
 
 ```
 **/*Service.java
@@ -212,6 +181,8 @@ Since the Account selector is a separate activity, your activity must be able to
 	}
 ```
 
-In the above method, note the MY\_REQUEST\_ID field, which should be the same field sent in the first call to _loginAppEngine_. Also note
-the use of the _waitForCM_ boolean value, which is used to prevent your activity's onResume() from triggering a continuous loop if you attempt
-Login/Account selection as part of your Activity's startup sequence. See the MainActivity example for more details.
+In the above method, note the MY\_REQUEST\_ID field, which should be the same field sent in the first call to _loginAppEngine_. Also note the use of the _waitForCM_ boolean value, which is used to prevent your activity's onResume() from triggering a continuous loop if you attempt Login/Account selection as part of your Activity's startup sequence. See the MainActivity example for more details.
+
+## Cross Client Authenticator
+
+The Cross Client Authenticator is made available as of version 0.6. This authenticator integrates with the ```ServiceAsyncTask``` in order to make Authenticated RPC Calls from Android to App Engine, very easy. See below for examples for how to use it (or take a look at the SPAAppTest project for a working model, specifically the ```AndroidGAECrossClientFragment```).
