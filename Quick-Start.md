@@ -96,6 +96,32 @@ greetServiceSync object, as created above.
 	String result = greetServiceSync.greetServer("SyncProxy");
 ```
 
+## Google App Engine 
+
+A few small adjustments need to be made when running servlets on GAE in order to allow a Java Application or Android App access to the remote data. During testing, the Server-Side MUST have been GWT-Compiled. It doesn't necessarily need to be GWT-compiled every time you make a change to the servlet, but it should be re-compiled anytime changes are made to the servlet interfaces (RPC method names, parameters, service names, etc). Next, you must modify the following line in the ```appengine-web.xml``` file in the ```war/WEB-INF``` folder.
+
+Around line 19 (for a new project file) change:
+
+```xml
+<exclude path="**.gwt.rpc**">
+```
+
+to
+
+```xml
+<include path="**.gwt.rpc**">
+```
+
+This change allows bare apps to get the necessary files to build and process RPCs client-side. Lastly, you need to make your service interfaces and shared objects available to your client side. The easiest way to do this is to either have them in a linked project where you simply import the following files. If you're using Eclipse for your client and server development, this is does by adding to the Build Path: in your client project's **Build Path** *Source* Tab, click *Link-Source*. Point the path to your GAE project/src (extend from built-in variable for WORKSPACE), and then add inclusion filters for the files below.
+
+Alternatively, you can export the following files into a ```.jar``` file, and then have them linked in your app (for Android this means dropping them in the ```/libs/``` path. 
+
+```
+**/*Service.java
+**/*ServiceAsync.java
+**/shared/**
+```
+
 ## Logging ##
 
 As of SyncProxy 0.5, all logging is done using the java.util Logging system. There is a custom handler built into the Android library to convert these logs for viewing within the LogCat viewer as well. To utilize the logger, simply do the following:
@@ -129,7 +155,7 @@ The following methods were made available in previous versions of SyncProxy, but
 to function as before, but full support for these features will be upgraded in the next release: See [[Roadmap]].
 
 
-## Invoke GWT RPC services deployed on AppEngine ##
+## Invoke GWT RPC services deployed on AppEngine using ClientLogin 
 For security-enabled RPC services deployed on AppEngine, we have to login before calling RPC methods.
 
 ```java
