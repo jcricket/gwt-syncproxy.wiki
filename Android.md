@@ -6,6 +6,10 @@ The SyncProxy Android library (**SPALibrary**) version of the **gwt-syncproxy** 
 
 The EnumMap object is not supported on Android because the Serializer provided with GWT serializes a different version of the EnumMap class than is provided in the Android OS.
 
+## Service Async Task
+
+In Progress
+
 ## Authenticator Options
 
 As of version 0.6, GSP Android library provides a new Authenticator framework to utilize when attempting to work against secured servlets. See the [[GSP Authenticator Framework]] wiki for details. In this Android wiki, there are 2 different frameworks documented. The first uses a deprecated system called Client Login to access App Engine servlets. For the time being, this is functional, but developer's should plan on moving to an OAuth 2.0 supported system as soon as possible. The [Cross Client Authenticator](#Cross-Client-Authenticator) section describes how to use that authenticator.
@@ -16,22 +20,7 @@ This library gives you the ability to use available Google Accounts on the devic
 
 The No UI Utilization tag indicates that the developer will not be needing the test Account selection system provided in the library (See [Android#Mock\_Android\_Account](Android#Mock_Android_Account.md). If you intend to use the mock account system included in the library, you must have that compilation set available to eclipse as a library project (not just the `spalibrary.jar`). However, it is still recommended to review the AsyncTask section on calling RPCs as any RPC call still needs to be conducted away from the main thread, see [Android#RPC\_in\_Android](Android#RPC_in_Android.md). The library requires API 14 as a minimum specifically for the token retrieving ability, [java.lang.String, android.os.Bundle, android.app.Activity, android.accounts.AccountManagerCallback<android.os.Bundle>, android.os.Handler) AccountManager#getAuthToken()](https://developer.android.com/reference/android/accounts/AccountManager.html#getAuthToken(android.accounts.Account,).
 
-As an Android library, you must drop this library in the `libs/` path of your Android project. After that, the easiest way to reduce code duplication is to Source-Link your gwt services Async files and shared paths. In your Android project's build path, Source Tab, click Link-Source. Point the path to your GWT/GAE `project/src` path and give it a name, like _GWTServices_. Then, add the following inclusion filters:
-
-```
-**/*Service.java
-**/*ServicesAsync.java
-**/shared/**
-```
-
-Lastly, the GWT-App must be GWT-compiled to function in Dev Mode and the following line must be modified in appengine-web.xml on line 19
-(if using GAE):
-
-```
-<exclude path="**.gwt.rpc" /> 
-	to
-<include path="**.gwt.rpc" />
-```
+Make sure to review the [[Google App Engine|Quick Start#google-app-engine]] section of the Quick Start guide for proper setup of the GAE server/servlets.
 
 Now your Android project has everything it needs to know about your GWT/GAE project's services and shared files.
 
@@ -49,7 +38,7 @@ you will be given a java.net.CookieManager which will be used for all _newProxyI
 All Android GAE Login's utilizing an Account need to create a listener to respond when the login is ready to proceed. It should implemented in some
 fashion to the code below, and it used as the listener parameter in the _loginAppEngine_ method calls described in the following sections.
 
-```
+```java
 		listener = new CookieManagerAvailableListener() {
 			@Override
 			public void onAuthFailure() {
@@ -82,17 +71,19 @@ To start, Set the target url, _LoginUtils#setLoginUrl()_, to be Android's host l
 Once making this call, your system should continue when the listener is called with the CookieManager (`cm`). This `cm` will then be
 used in RPC calls as follows:
 
-```
+```java
 	rpcService = (GreetingServiceAsync) SyncProxy.newProxyInstance(
 				GreetingServiceAsync.class, "http://10.0.2.2:8888/spawebtest/",
 				"greet", cm);
 ```
 
-#### RPC in Android ####
+#### ~~RPC in Android~~ ####
+
+Starting in version 0.6, there is a new helper to perform RPC's in Android. See the [Service Async Task](#Service-Async-Task) section of this wiki. This section here remains as a general outline of the details behind the RPC on Android.
 
 Again, in Android, any network call needs to be done off the main thread, so you can use the following style to create easy-to-manage calls:
 
-```
+```java
 class RPCAction extends AsyncTask<MainActivity, Void, MainActivity> {
 	GreetingServiceAsync rpcService;
 	CookieManager cm;
@@ -115,7 +106,7 @@ class RPCAction extends AsyncTask<MainActivity, Void, MainActivity> {
 
 Your RPC Call should also remember to make UI changes on the UI thread. Note the _#runOnUiThread()_ call to make UI changes. You can
 utilize a setup as follows within the _onPostExecute_:
-```
+```java
 		rpcService.greetServer(((EditText) act.findViewById(R.id.input))
 				.getText().toString(), new AsyncCallback<String>() {
 			@Override
@@ -163,7 +154,7 @@ See the parameter descriptions in  [Android#Google\_App\_Engine\_Login](Android#
 Since the Account selector is a separate activity, your activity must be able to receive data from the AccountSelector activity when an account
 (fake or otherwise) has been selected. This is done be implementing the following method:
 
-```
+```java
 	@Override
 	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 		if (requestCode == MY_REQUEST_ID) {
