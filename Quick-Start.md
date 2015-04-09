@@ -1,15 +1,13 @@
 # SyncProxy Quick Start #
 
-As of SyncProxy 0.5, GWT Style creation methods are available to create a service. [[Android]] projects require a slightly different configuration
-for creating the services since they need to be run on a different thread than the UI, so please see the [[Android]] wiki for details. In both cases,
-make sure you have the Service and ServiceAsync source files available to your project. Also make sure your Service classes implement the RemoteServiceRelativePath annotation.
+As of SyncProxy 0.5, GWT Style creation methods are available to create a service. [[Android]] projects require a slightly different configuration for creating the services since they need to be run on a different thread than the UI, so please see the [[Android|Android#service-async-task]] wiki for details. In both cases, make sure you have the Service and ServiceAsync source files available to your project. Also make sure your Service classes implement the RemoteServiceRelativePath annotation.
 
 ### The service interface ###
 For example, we have an helloApp application and our GreetingService:
 ```java
 @RemoteServiceRelativePath("greet")
 public interface GreetingService extends RemoteService {
-  String greetServer(String name);
+    String greetServer(String name);
 }
 ```
 
@@ -17,21 +15,21 @@ And the service implementation:
 ```java
 public class GreetingServiceImpl extends RemoteServiceServlet
       implements GreetingService {
-  public String greetServer(String name) {
-    return "Hello, " + name;
-  }
+    public String greetServer(String name) {
+        return "Hello, " + name;
+    }
 }
 ```
 
 ## Client Code ##
 
 ```java
-	// Not specifically necessary, but makes it easier to utilize the create methods directly
-	SyncProxy.setBaseURL("http://127.0.0.1:8888/myapp");
-	// Note you do not need to cast
-	GreetingServiceAsync greetService = SyncProxy.create(GreetingService.class);
-	// Note that in both cases, the non-Async interface is the provided class
-	GreetingService greetServiceSync = SyncProxy.createSync(GreetingService.class); 
+// Not specifically necessary, but makes it easier to utilize the create methods directly
+SyncProxy.setBaseURL("http://127.0.0.1:8888/myapp");
+// Note you do not need to cast
+GreetingServiceAsync greetService = SyncProxy.create(GreetingService.class);
+// Note that in both cases, the non-Async interface is the provided class
+GreetingService greetServiceSync = SyncProxy.createSync(GreetingService.class); 
 ```
 
 ## Customized Proxy Creation ##
