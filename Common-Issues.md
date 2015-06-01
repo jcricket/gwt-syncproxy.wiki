@@ -20,3 +20,7 @@ A couple of common issues pop up from time to time. See below for a likely resol
     * Make sure that your GWT client is creating these services otherwise they will not be whitelisted. Simply put, make a static GWT.create(Service.class) call from your GWT EntryPoint, even if the service is only used by Android. If GWT does not see it being used, it will not make the service accessible remotely. Make sure to clean and GWT-Recompile.
   1. `SafeHtml#maybeCheckCompleteHTML(String)` RuntimeException and Missing method `SafeHtmlHostedModeUtils#isCompleteHtml(String)`
     * In order to add the SafeHtml interfaces to the Android Client, we had to trim some of the dependencies that GWT contains. In this case, the streamparser system that these Utils utilized had to be eliminated, so Android client-side verification of Complete HTML is not available through SyncProxy, in testing or production mode.
+  10. `com.gdevelop.gwt.syncrpc.exception.SyncProxyException: Missing POLICY_NAME_MISSING for service com.your.package.YourServiceAsync. Unable to locate policy name. See FAQ`. This can happen when the GWT compiler doesn't think your service is ever accessed and therefore is never compiled. If this is a service that is not accessed by the Web UI (say only through a remote Java or Android App), this is likely the issue. You can easily force GWT to compile this service by including a GWT.create command in the base EntryPoint class as such:
+```java
+private final YourServiceAsync yourService = GWT.create(YourService.class);
+```
