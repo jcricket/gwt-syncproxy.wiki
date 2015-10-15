@@ -1,6 +1,6 @@
 # SyncProxy Quick Start #
 
-As of SyncProxy 0.5, GWT Style creation methods are available to create a service. [[Android]] projects require a slightly different configuration for creating the services since they need to be run on a different thread than the UI, so please see the [[Android|Android#service-async-task]] wiki for details. In both cases, make sure you have the Service and ServiceAsync source files available to your project. Also make sure your Service classes implement the RemoteServiceRelativePath annotation.
+As of SyncProxy 0.5, GWT Style creation methods are available to create a service. [[Android|Android-0.5.0]] projects require a slightly different configuration for creating the services since they need to be run on a different thread than the UI, so please see the [[Android|Android-0.5.0#service-async-task]] wiki for details. In both cases, make sure you have the Service and ServiceAsync source files available to your project. Also make sure your Service classes implement the RemoteServiceRelativePath annotation.
 
 ### The service interface ###
 For example, we have an helloApp application and our GreetingService:

@@ -66,7 +66,7 @@ incomplete.
 If you are utilizing the Android library, the account management system is only available on a Google APIs Android Virtual Device for testing.
 It is recommended that you create and utilize an AVD with as much memory as your system will accept (Windows may max at about 768mb)
 and a VM Heap of at least 64 to help with testing. Additionally, the Android library comes with the ability to send fake accounts while testing
-against a local GAE dev server. Please see the [Android](Android.md) wiki doc for details.
+against a local GAE dev server. Please see the [[Android|Android-0.5.0]] wiki doc for details.
 
 Alternatively, as of version 0.5, you can use a hardware device to conduct testing against any specified URL for the server.
 
@@ -88,7 +88,7 @@ launcher and the Java stand alone tests can be launched using the `PojGSPTests` 
 
 ## Android Library ##
 
-The Android library requires all of the source hierarchy described above [SourceAndTesting#Dependencies](SourceAndTesting#Dependencies.md). Additionally, there is an
+The Android library requires all of the source hierarchy described above [SourceAndTesting-0.5.0#Dependencies](SourceAndTesting-0.5.0#Dependencies.md). Additionally, there is an
 integrated project that will need to be imported into eclipse within the `SPAAppTest/tests/` path. This contains the source
 for the **SPAAppTester** project, which conducts the Android JUnit testing using the **SPAAppTest** app as a base. The android tests
 can be launched using the `SPATests` launcher. The actual app for manual testing can be launched using the `SPA_App` launcher.

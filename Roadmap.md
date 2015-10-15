@@ -4,18 +4,20 @@ At current there are very few things on the roadmap for this project as it is re
 as time permits, we will attempt to resolve the remaining issues (or close them if we cannot verify or get
 further input). Additionally, below are some of the goals for the next version.
 
-## 0.7 - Target Completion by Q4 2015 ##
+## 0.7 - Target Completion by Q2 2016 ##
   * Include App Engine Authenticators for Android and Java that utilize the G+ Login Flows.
-  * Migrate library to Gradle base (AndroidStudio Compatibility pending resolution of issue https://code.google.com/p/android/issues/detail?id=64957)
   * Support for XSRF Servlets (RpcToken support was added in 0.5)
   * Support Code Splitting of Gwt systems - Patch available in [Issue 20](/jcricket/gwt-syncproxy/issues/20) but needs significant testing to verify
   * Add CookieMode STRICT/LAX for whether or not SyncProxy will automatically populate the Cookie fields `domain` and `path` in RSSP
-
-## 0.6 - Target Completion by Q2 2015 ##
+  * Verification and testing enhancement of the LoginUtil properties for GAE in POJ
+  
+## 0.6 - Target Completion by Q4 2015 ##
 
   * Migrate App Engine login utilities to Google API from GData https://code.google.com/p/gdata-java-client/wiki/MigratingToGoogleApiJavaClient
-  * Verification and testing enhancement of the LoginUtil properties for GAE in POJ and Android Library
+  * Android Library Authentication enhancements against GAE/GWT Servlets
   * ~~Conversion to Git Repository from current SVN~~ - Moved to GitHub Mar 2015
+  * Gradilization of repository projects
+  * Conversion to Android Studio for Android library and test apps
 
 ## 0.5 - Released Jan 2015 ##
 

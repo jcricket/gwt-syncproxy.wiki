@@ -11,7 +11,7 @@ A couple of common issues pop up from time to time. See below for a likely resol
   1. NoClassDefFoundError on Service/ServiceAsync
     * Make sure your Service interfaces from the Web App are being properly compiled (not against) the Android project. The difference here is that if the Web app is just included as a reference project for code, the Service interfaces are not compiled into the APK. The service interfaces must be directly linked into the project (as if it was in the project itself). In Eclipse, this can be accomodated for by using the Link Source button in the Java Build Path > Source tab.
   1. Unable to find RPC Policy File
-    * GWT-Compile your web-app, make sure your service is running where you expect it to be (deployed vs local testing urls), and if using GAE, make sure to alter your appengine-web.xml as noted in the [Android#Setup\_in\_Eclipse](Android#Setup_in_Eclipse.md) section. Essentially, you need to make sure that the .gwt.rpc files are available to access from the "remote" Android client.
+    * GWT-Compile your web-app, make sure your service is running where you expect it to be (deployed vs local testing urls), and if using GAE, make sure to alter your appengine-web.xml as noted in the [Android#Setup\_in\_Eclipse](Android-0.5.0#Setup_in_Eclipse.md) section. Essentially, you need to make sure that the .gwt.rpc files are available to access from the "remote" Android client.
   1. ECONNREFUSED Error
     * make sure pointing to 10.0.2.2:8888 for android loopback
   1. javax.`*` classes cannot be found

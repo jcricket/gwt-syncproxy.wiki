@@ -47,18 +47,9 @@ serviceTask.execute(); // Don't Forget to execute the task to make the service c
 
 The ```values[0]``` parameter will contain values defined in the `ServiceTaskProgress` enum. See the Javadoc for details.
 
-## Authenticator Options
+### Deprecated ClientLogin Authentication Option ###
 
-As of version 0.6, GSP Android library provides a new Authenticator framework to utilize when attempting to work against secured servlets. See the [[GSP Authenticator Framework]] wiki for details. In this Android wiki, there are 2 different frameworks documented. The first uses a deprecated system called Client Login to access App Engine servlets. For the time being, this is functional, but developer's should plan on moving to an OAuth 2.0 supported system as soon as possible. The [Cross Client Authenticator](#Cross-Client-Authenticator) section describes how to use that authenticator.
-
-If you utilize the previously mentioned [[ServiceAsyncTask|Android#service-async-task]], you simply pass this authenticator into the task constructor and GSP will automatically utilize it.
-
-```java
-ServiceAsyncTask<ServiceAsync, ReturnType> serviceTask = new CustomServiceAsyncTask<ServiceAsync, ReturnType>(
-	Service.class, new MyAsyncCallback(), authenticator) ;
-```
-
-### Deprecated ClientLogin Authentication Option
+Upcoming version 0.6.0 provides a new authentication framework.
 
 This library gives you the ability to use available Google Accounts on the device as the account to login to your web-app with. Additionally, in the testing phase, the library give developers the ability to send fake accounts to the local GAE Dev server, much in the same way that the dev server creates a fake login URL. Thus far, I've used this successfully in development, but I don't yet have this in a production app, so please let me know if you come across any bugs or issues. This android interface was created from reviewing and integrating ideas found from the following sources: [Authenticating against App Engine from an Android App](http://blog.notdot.net/2010/05/Authenticating-against-App-Engine-from-an-Android-app). The library currently provides support for GAE backend logins. However, if you are not using a backend (including GAE) that requires a login, the system performs nearly identically to the standard Java Library's functionality.
 
@@ -123,7 +114,7 @@ used in RPC calls as follows:
 				"greet", cm);
 ```
 
-#### ~~RPC in Android~~ ####
+#### RPC in Android ####
 
 Starting in version 0.6, there is a new helper to perform RPC's in Android. See the [Service Async Task](#Service-Async-Task) section of this wiki. This section here remains as a general outline of the details behind the RPC on Android.
 
@@ -219,39 +210,3 @@ Since the Account selector is a separate activity, your activity must be able to
 ```
 
 In the above method, note the MY\_REQUEST\_ID field, which should be the same field sent in the first call to _loginAppEngine_. Also note the use of the _waitForCM_ boolean value, which is used to prevent your activity's onResume() from triggering a continuous loop if you attempt Login/Account selection as part of your Activity's startup sequence. See the MainActivity example for more details.
-
-## Cross Client Authenticator
-
-The Cross Client Authenticator is made available as of version 0.6. This authenticator integrates with the ```ServiceAsyncTask``` in order to make Authenticated RPC Calls from Android to App Engine, very easy. See below for examples for how to use it (or take a look at the SPAAppTest project for a working model, specifically the ```AndroidGAECrossClientFragment```). The `AndroidGAECrossClientAuthenticator` class provides a straight-forward way to utilize Google accounts on Android within an Activity (or Fragment). Since it utilize's The Accounts system on Google, there is some management that must be handled in terms of ActivityResults and Intents. Follow the code samples below for implementation details.
-
-First, you must provide an implementation of `GoogleOAuthIdManager` that the authenticator will need. The sample app simply retrieves the server's client id as a stored resource string, but you should attempt to conceal this value in your own way. 
-
-Second, in a Fragment where you need to authenticate against the backend RPC, create the Authentcatior (probably in `#onCreate()`). The following code sample is for a Fragment. If you are not operating within a fragment, omit the second parameter. 
-
-```java
-authenticator = new AndroidGAECrossClientAuthenticator(getActivity(), this, manager, new ServiceAuthenticationListener() {
-	@Override
-	public void onAuthenticatorPrepared(String accountName) {
-            // TODO Continue with your UI/RPC Call
-	}
-});
-```
-
-Third, override the `#onActivityResult()` method as shown. Essentially, this gives the authenticator first crack at review Activity results, and if the authenticator does not recognize or need to deal with the returned results, it is passed on. The authenticator specifically looks to handle 3 types of results: Account chooser, Authentication Error, or User Recoverable Play Service Error. The authenticator uses default `#requestCode`s of 3030, 3031, and 3032, but you can override these by calling the appropriate `#setRc*()` methods on your authenticator.
-
-```java
-@Override
-public void onActivityResult(int requestCode, int resultCode, Intent data) {
-	if (authenticator.onActivityResult(requestCode, resultCode, data)) {
-	    return;	
-	}
-    // TODO Handle other activity results
-    super.onActivityResult(requestCode, resultCode, data);
-}
-```
-
-Finally, call the `authenticator.prepareAuthentication()` (probably in your `#onResume()` method) to initiate the authentication systems. When the authenticator is finished, it will call the `AuthenticationServiceListener` you provided to the constructor. This Authenticator is a child of AsyncTask, so it's network operations automatically occur in a background thread as required by Android operations.
-
-This class takes as a parameter the `AsyncCallback` that is typically supplied to the RPC call itself. The purpose behind this is that UI actions done in the callback need to be completed on the main thread. If you call the RPC `AsyncCallback` from a different thread, then you'll get an error. This class ensures that the `AsyncCallback`'s are called on the main thread. You will override the `#serviceCall` method in a specific way in order to call the RPC method with your expected parameters. It also takes care of create the service for you with standard expectations. If you need to customize it, you may need to override other methods in this class (see Javadoc API). Specifically, you'll access your service, which is created automatically within the `AsyncTask`, using the method `#getAsyncService()`. You'll call your target method with the parameters you wish, and lastly you'll provide the method with the `AsyncCallback` provided by the method `#getCallback()`. The AsyncCallback provided by `#getCallback` is a small delegator which returns the results of the RPC call (success or failure) back to your `AsyncCallback` on the main thread (from `#onPostExecute()`).
-
-For the servlet side to easily process the authentication data sent by the Cross Client Authenticator, please see the Authentication Framework wiki's section about Servlet Enhancement. 
