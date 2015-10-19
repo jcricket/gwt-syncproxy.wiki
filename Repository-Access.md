@@ -1,6 +1,6 @@
 # Repository Access #
 
-Although not yet available, when 0.6.x is made available, there will be repository access for the following:
+Although not yet available, when 0.6.x is completed, there will be repository access for the following:
 
 GSP Java Library
 
