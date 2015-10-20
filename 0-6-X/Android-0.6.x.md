@@ -49,15 +49,11 @@ The ```values[0]``` parameter will contain values defined in the `ServiceTaskPro
 
 ## Authenticator Options
 
-As of version 0.6, GSP Android library provides a new Authenticator framework to utilize when attempting to work against secured servlets. See the [[GSP Authenticator Framework-0.6.x]] wiki for details. The [Cross Client Authenticator-0.6.x](#Cross-Client-Authenticator) section describes how to use that authenticator.
+As of version 0.6, GSP Android library provides a new Authenticator framework to utilize when attempting to work against secured servlets. See the [[GSP-Authenticator-Framework]] wiki for details. The Cross-Client-Authenticator section describes how to use that authenticator.
 
-If you utilize the previously mentioned [[ServiceAsyncTask|Android#service-async-task]], you simply pass this authenticator into the task constructor and GSP will automatically utilize it.
+If you utilize the previously mentioned [[ServiceAsyncTask|Android-0.6.x#service-async-task]], you simply pass this authenticator into the task constructor and GSP will automatically utilize it.
 
 ```java
 ServiceAsyncTask<ServiceAsync, ReturnType> serviceTask = new CustomServiceAsyncTask<ServiceAsync, ReturnType>(
 	Service.class, context, rpcBaseResource, authenticator, new MyAsyncCallback(), null) ;
 ```
-
-## Authentication ##
-
-This library also provides assistive classes to authenticate Google accounts on Android against GAE/GWT backend RPC Servlets that are enhanced with GSP-Auth. Specifically, this library leverages OAuth 2.0 Cross Client authentication, as defined here (INSERT LINK). This will require some additional configuration, but once configured, the execution is almost identical to a normal ServiceAsyncTask RPC execution.

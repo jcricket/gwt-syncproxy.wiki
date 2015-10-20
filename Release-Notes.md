@@ -1,5 +1,13 @@
 # Release Notes #
 
+## 0.6.x - TBD 4th Q 2015 ##
+
+Library Enhancements
+
+  * Allow for OAuth 2.0 Authentication from POJ and Android
+  * Gradlization of all modules
+  * Conversion of android projects and library to function within Android Studio 
+
 ## 0.5.0 - 2015-01-10 ##
 
 Compiled Library against GWT 2.7.0 to get Android Library compatible with GWT 2.7.0 server code. Also made service creation more GWT-Style and
@@ -15,7 +23,7 @@ enhanced the policy finder to work with the XSI-Frame linker. Cookie issues fixe
   * Fixed [Issue 27](/jcricket/gwt-syncproxy/issues/27) and [Issue 29](/jcricket/gwt-syncproxy/issues/29) - POTENTIALLY BREAKING - Many of the old newProxyInstance methods had printStackTrace for exceptions. These have been converted to RuntimeExceptions for handling to remove exception output to an uncontrolled console. It is recommended to change over to the new #create methods.
   * Fixed [Issue 38](/jcricket/gwt-syncproxy/issues/38) with updates to RpcPolicyFinder
   * Fixed [Issue 35](/jcricket/gwt-syncproxy/issues/35) (merged with [Issue 42](/jcricket/gwt-syncproxy/issues/42) and [Issue 43](/jcricket/gwt-syncproxy/issues/43)) Support for XS-IFrame linker, which is default as of GWT 2.7
-  * Fixed [Issue 41](/jcricket/gwt-syncproxy/issues/41) SafeHtml, SafeHtmlString, SafeHtmlBuilder, SafeHtmlUtils available on Android client-side. See [[Common Issues]] wiki for details on a small modification that had to be made
+  * Fixed [Issue 41](/jcricket/gwt-syncproxy/issues/41) SafeHtml, SafeHtmlString, SafeHtmlBuilder, SafeHtmlUtils available on Android client-side. See [[Common-Issues-0.5.x]] wiki for details on a small modification that had to be made
   * Added in Gwt RegExp classes (Java Pattern emulation style, not the JS Super-source)
   * Fixed [Issue 36](/jcricket/gwt-syncproxy/issues/36)/[Issue 15](/jcricket/gwt-syncproxy/issues/15) - Patch applied for handling server-only fields serialized into the response stream
   * Resolved stale [Issue 16](/jcricket/gwt-syncproxy/issues/16)
