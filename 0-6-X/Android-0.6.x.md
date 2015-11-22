@@ -47,9 +47,9 @@ As an added feature, you can override the ```#onProgressUpdate()``` method to re
 
 The ```values[0]``` parameter will contain values defined in the `ServiceTaskProgress` enum. See the Javadoc for details.
 
-## Authenticator Options
+## Authenticator Options ##
 
-As of version 0.6, GSP Android library provides a new Authenticator framework to utilize when attempting to work against secured servlets. See the [[GSP-Authenticator-Framework]] wiki for details. The Cross-Client-Authenticator section describes how to use that authenticator.
+As of version 0.6, GSP Android library provides a new Authenticator framework to utilize when attempting to work against secured servlets. See the [[GSP-Authenticator-Framework]] wiki for details. There are 2 default Android compatible authenticators to choose from.
 
 If you utilize the previously mentioned [[ServiceAsyncTask|Android-0.6.x#service-async-task]], you simply pass this authenticator into the task constructor and GSP will automatically utilize it.
 

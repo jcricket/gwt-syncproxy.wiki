@@ -25,7 +25,9 @@ The base GSP Library is found in the gwt-syncproxy Eclipse project. This is wher
 
 ## Testing ##
 
-The testing is setup as an extension of the tests run within GWT itself. As such, you must start up the app engine hosted server and run tests against that server for proper test results. There are some known failures (See below). To start it, run the gradle command `appengineRun` in the SPWTest project. To run the POJ tests, run the PojGSPTests launch profile in Eclipse. TBD for Running the android tests.
+The testing is setup as an extension of the tests run within GWT itself. As such, you must start up the app engine hosted server and run tests against that server for proper test results. There are some known failures (See below). To start it, run the gradle command `appengineRun` in the SPWTest project. To run the POJ tests, run the PojGSPTests launch profile in Eclipse. The sample Anrdoid app can be run against a local server instance of the SPWTest. The app provides manual testing for the Android Authenticators and the basic greet mechanism. TBD for Running the android tests.
+
+TBD - Add information of setting up the OAuth requirements for the SPWTest authentication systems.
 
 ### Known Testing Failures ###
 
